@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    @apply bg-ink-950 text-ink-100;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-ink-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-ink-600 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-ink-500; }
+
+  ::selection { @apply bg-brand-600/40 text-white; }
+}
+
+@layer components {
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      theme('colors.ink.800') 25%,
+      theme('colors.ink.700') 50%,
+      theme('colors.ink.800') 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton 1.6s ease-in-out infinite;
+  }
+
+  .glass {
+    @apply bg-ink-800/60 backdrop-blur-md border border-ink-700/50;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg
+           bg-brand-600 hover:bg-brand-500 active:bg-brand-700
+           text-white font-display font-semibold text-sm
+           transition-all duration-150 shadow-glow hover:shadow-glow
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           text-ink-300 hover:text-ink-100 hover:bg-ink-700/60
+           font-body text-sm transition-all duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           bg-red-600/20 hover:bg-red-600/30 text-red-400 hover:text-red-300
+           border border-red-600/30 font-body text-sm transition-all duration-150;
+  }
+
+  .input-field {
+    @apply w-full px-3.5 py-2.5 rounded-lg
+           bg-ink-900 border border-ink-700
+           text-ink-100 placeholder-ink-500
+           font-body text-sm
+           focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/40
+           transition-all duration-150;
+  }
+
+  .label {
+    @apply block text-xs font-display font-semibold uppercase tracking-widest text-ink-400 mb-1.5;
+  }
+}
